@@ -1,0 +1,33 @@
+
+@media (min-width: 767px){
+#profileContainer form .formElement select {
+    width: 340px;
+    float: right;
+}
+}
+
+@media (max-width: 767px){
+#profileContainer form .formElement #emailID, 
+#profileContainer form .formElement #institutionLab {
+    width: 96%;
+    float: left;
+    margin-top: 0px;
+    padding-left: 2%;
+}
+}
+
+@media (max-width: 767px){
+#profileContainer form .formElement label {
+    width: 140px  !important;
+    margin-bottom: 5px !important;
+}
+}
+
+#submitBtn:disabled{
+    cursor: not-allowed;
+
+}
+
+.main-container-100vh {
+    min-height: 100vh !important;
+  }

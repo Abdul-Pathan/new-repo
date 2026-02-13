@@ -1,0 +1,106 @@
+
+
+@media (max-width: 360px){
+  #wrapper #pageDesign #headercontainer #logo{
+    width: 200px !important;
+    margin-top: 5px !important;
+}
+  #wrapper #pageDesign #headercontainer #logo img {
+      width: 200px !important;
+      margin-top: 5px !important;
+  }
+  }
+
+  
+  #coursesTileContainer .courseTile #courceImage img {
+    width: 100%;
+    object-fit: scale-down;
+    height: 180px;
+}
+
+.courseshead{
+  font-family:"Noto-Sans-Light",Arial, Helvetica, sans-serif ;
+  font-size: 24px;
+  color: #0085D5;
+  font-weight: 300 !important;
+}
+.coursesheadcontainer{
+  font-family: "Noto-Sans-Regular",Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #000;
+}
+.secondhead{
+  margin-bottom: 8px;
+}
+.thirdhead{
+  margin-bottom: 25px;
+}
+.firstdhead,.secondhead,.thirdhead{
+  font-family: "Noto-Sans-Regular",Arial, Helvetica, sans-serif;
+  line-height: 18px !important;
+}
+
+.certBtnEnabled{
+	float:left;
+	font-size:14px;
+	font-family:Roboto-medium, Arial, Helvetica, sans-serif;
+	color:#0085D5;
+/* 	opacity:0.3; */
+	outline:none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.certBtnDisabled{
+	float:left;
+	font-size:14px;
+	font-family:Roboto-medium, Arial, Helvetica, sans-serif;
+	color:#0085D5;
+	opacity:0.3;
+	outline:none;
+  user-select: none;
+  cursor: not-allowed;
+ 
+}
+
+#certificationBlock .courceImage.disabled-block{
+  background-image: url('/assets/images/certificate/view_certificate_icon_hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	font-family:Roboto-medium, Arial, Helvetica, sans-serif;
+	outline:none;
+  user-select: none;
+}
+
+
+
+#certificationBlock .courceImage.active {
+  background-image: url('/assets/images/certificate/view_certificate_icon_active.png');
+	background-color:#0085D5;
+  color:white;
+  outline:none;
+  user-select: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+ 
+}
+
+
+#certificationBlock .courceImage {
+	background-color:#0085D5;
+  color:white;
+  outline:none;
+  user-select: none;
+}
+
+.course-completed{
+  border: 2px solid #3cb0fd
+}
+
+.main-container-100vh {
+  min-height: calc(100vh - 179px) !important;
+}
+
+.middleWrapper {
+  height: 100% !important;
+ }

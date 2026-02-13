@@ -1,0 +1,89 @@
+<div id="stainingWrapper" style="
+    float:left;	
+    width:750px;
+    height:460px;
+    overflow:hidden;
+    position:relative;	
+    ">
+
+    <div id="stainingButtonsContainer" [ngStyle]=" {
+      'position':'relative',	
+      'left':'0px',
+      'top':'0px',
+      'width':'100%',
+      'height':'40px',
+      'z-index':'5',
+      'background-color':'#0085D5',	
+      'border':'none'
+      }">
+
+        <div class="stainingButton" [ngStyle]="buttonStyle()"
+            [style.background-color]="selectedStainType == 'HE' ? '#00426A' : '#00A9E0'" id="zoomInBtn"
+            (click)="stainChange('HE')">
+            <img src="assets/images/h&e.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedStainType == 'NCR' ? '#00426A' : '#00A9E0'"
+            [ngStyle]="buttonStyle()" id="zoomInBtn" (click)="stainChange('NCR')">
+            <img src="assets/images/ncr.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedStainType == 'PDL1' ? '#00426A' : '#00A9E0'"
+            [ngStyle]="buttonStyle('30px')" id="zoomInBtn" (click)="stainChange('PDL1')">
+            <img src="assets/images/ihc.svg">
+        </div>
+        <!--         <button class="stainingButton stainingButtonSelected" [ngStyle]="buttonStyle()" id="IHCbtn">IHC</button>	
+        <button class="stainingButton"  [ngStyle]="buttonStyleWithPaddding()" id="NRCbtn">NRC</button>			
+        <button class="stainingButton" [ngStyle]="buttonStyleWithPaddding('30px')"id="HEbtn">H&amp;E</button>
+ -->
+        <div class="stainingButton" (click)="goHome()" [ngStyle]="buttonStyle('20px')" id="normalScreenBtn">
+            <img src="assets/images/normalScreenBtn.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 1 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(1)" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/1x.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 2 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(2)" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/2x.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 5 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(5)" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/5x.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 10 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(10)" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/10x.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 20 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(20)" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/20x.svg">
+        </div>
+        <div class="stainingButton" [style.background-color]="selectedZoom == 40 ? '#00426A' : '#00A9E0'"
+            (click)="setZoomTo(40)" [ngStyle]="buttonStyle('20px')" id="zoomInBtn">
+            <img src="assets/images/40x.svg">
+        </div>
+
+        <!--         <button class="stainingButton" (click)="setZoomTo(1)" [ngStyle]="buttonStyleWithPaddding()"id="one-x-btn">1x</button>
+        <button class="stainingButton" (click)="setZoomTo(2)"  [ngStyle]="buttonStyleWithPaddding()"id="two-x-btn">2x</button>
+        <button class="stainingButton" (click)="setZoomTo(5)"  [ngStyle]="buttonStyleWithPaddding()"id="five-x-btn">5x</button>
+        <button class="stainingButton" (click)="setZoomTo(10)" [ngStyle]="buttonStyleWithPaddding()"id="ten-x-btn">10x</button>
+        <button class="stainingButton" (click)="setZoomTo(20)" [ngStyle]="buttonStyleWithPaddding()"id="twenty-x-btn" >20x</button>
+        <button class="stainingButton" (click)="setZoomTo(40)" [ngStyle]="buttonStyleWithPaddding('20px')"id="forty-x-btn">40x</button>
+      -->
+        <div class="stainingButton" (click)="zoomOut()" [ngStyle]="buttonStyle()" id="zoomOutBtn">
+            <img src="assets/images/zoomOutBtn.svg">
+        </div>
+
+        <div class="stainingButton" (click)="zoomIn()" [ngStyle]="buttonStyle()" id="zoomInBtn">
+            <img src="assets/images/zoomInBtn.svg">
+        </div>
+
+        <div class="stainingButton" (click)="setFullScreen()" id="fullscreenBtn" [ngStyle]="buttonStyle('0px')"
+            style="float: right;">
+            <img src="assets/images/fullscreenBtn.svg">
+        </div>
+
+    </div>
+
+
+    <div id="agilent-stanning-viewer" [ngStyle]="containerSize()"> </div>
+</div>

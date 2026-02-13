@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="24" viewBox="0 0 24 24">
+    <defs>
+        <style>
+            .b{fill:#fff}
+        </style>
+    </defs>
+    <text x="50%" y="50%"  style="font-size: 14px;"  font-family="Arial, Helvetica, sans-serif" class="b" dominant-baseline="middle" text-anchor="middle">NRC</text>
+  
+</svg>

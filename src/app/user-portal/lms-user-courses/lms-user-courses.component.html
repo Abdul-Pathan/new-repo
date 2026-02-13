@@ -1,0 +1,109 @@
+<div class="main-container-100vh">
+<app-main-header></app-main-header>
+<div id="wrapper" class="headerWrapper02 eDisplayTable">
+  <div id="pageDesign">
+    <div id="headercontainer" class="courseshead">{{'courses' | translate}}
+    </div>
+  </div>
+</div>
+<div id="wrapper" class="middleWrapper">  
+  <div id="pageDesign">
+    <ng-container *ngIf="loadCoursesHttpStatus === 'in_progress'">
+      <div id="middle">
+        <div class="messageBox" id="infoMsg">
+          <!-- <span id="messageHeading">{{'information' | translate }}</span><br /> -->
+          {{"loadingCourse" | translate}}
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="loadCoursesHttpStatus === 'completed' ">
+      <div id="middle" *ngIf="userCourses.length === 0;">
+        <div class="singleMsg">
+          {{'no_course_for_region' | translate}}
+        </div>
+      </div>   
+      <div id="middle" *ngIf="userCourses.length > 0">
+        <div class="coursesheadcontainer">
+          <div class="zerohead" style="font-weight: bold; padding-bottom: 15px; ">{{'courses_head_row_zero' | translate}}</div>
+         <div class="firstdhead"> {{'courses_head_row_one' | translate}}</div>
+         <div class="secondhead"> {{'courses_head_row_two' | translate}}</div>
+         <div class="thirdhead"> {{'courses_head_row_three' | translate}}</div>
+        </div> 
+
+        <div id="coursesTileContainer">
+          <div class="courseTile" *ngFor="let course of userCourses">
+            <div id="courceImage" (click)="launchCourse(course)">
+              <img [alt]="course.courseName"
+                [src]="course.courseImageUrl?course.courseImageUrl:'assets/images/2020-04-13_17-55-20.png'" />
+              <div id="playBtn" (click)="launchCourse(course)"></div>
+            </div>
+            <div id="statusBar" [ngClass]="{'bg-success':checkCourseStatus(course.id)}"></div>
+            <div id="courceText_01" (click)="launchCourse(course)">{{course.courseName}}
+            </div>
+            <div id="courceText_02">{{course.courseDescription}}
+              <!-- Course description for every course will appear here in two line, three line or may be in four lines. -->
+            </div>
+            <div class="tileInner">
+            </div>
+          </div>
+
+            <div class="courseTile" id="certificationBlock" 
+           
+           >
+              <div id="courceImage" class="courceImage d-flex flex-row justify-content-center" 
+              [ngStyle]="{              
+                'user-select':'none',
+                'cursor': allowDonwloadCertificate === false ?'not-allowed':'pointer'
+              }"
+                [ngClass]="{ 'disabled-block': allowDonwloadCertificate === false, 'active':allowDonwloadCertificate === true}" (click)="allowDonwloadCertificate ? downloadCompletionCertificate(): '' "> 
+                <div class="" *ngIf="certificateDownloadState === 'in_progress' ">
+                  {{'please_wait' | translate}}
+                </div>
+
+
+            </div>
+            <div id="statusBar" [ngClass]="{'bg-success':allowDonwloadCertificate}"></div>
+            <div id="courceText_01" 
+            [ngClass]="{'text-secondary': !allowDonwloadCertificate}"
+            [ngStyle]="{              
+              'user-select':'none',
+              'cursor': allowDonwloadCertificate === false ?'not-allowed':'pointer',
+              'text-decoration': allowDonwloadCertificate === false ?'none':'underline'
+            }" (click)="allowDonwloadCertificate ? downloadCompletionCertificate(): '' " >
+             {{'view_certificate' | translate}} 
+          
+          </div>
+          <div id="courceText_02 text-color-black" [hidden]="allowDonwloadCertificate">
+            {{'certificate_download_info' | translate }}
+          </div>
+            <div class="tileInner"> </div>
+          </div>
+          
+        </div>
+      </div>
+
+    </ng-container>
+
+    <ng-container *ngIf="loadCoursesHttpStatus === 'error' && httpError">
+      <div *ngIf="httpError.status === 404" id="middle">
+        <div class="singleMsg"> {{'no_course_for_region' | translate}} </div>
+      </div>
+
+      <h1 *ngIf="httpError.status === 401"> Please <a href="javascript:;" routerLink='/login'>{{'login' | translate}}</a></h1>
+      <h1 *ngIf="httpError.status !== 404 && httpError.status !== 401"> {{'oops' | translate}}</h1>
+      <br>
+      <br>
+    </ng-container>
+  </div>
+</div>
+</div>
+<div id="wrapper">
+		<div class="pageDesign bg-light">
+			<div class="middle mb-3 p-3">
+				<div id="left">
+					<app-third-parties></app-third-parties>
+				</div>
+			</div>
+		</div>
+</div>
+<app-footer></app-footer>

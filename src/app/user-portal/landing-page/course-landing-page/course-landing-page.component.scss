@@ -1,0 +1,79 @@
+#btnBlue, #linkBlue{
+    font-size: 16px;
+    outline: none;
+}
+
+#btnBlue{
+    font-size: 16px;
+    outline: none;
+    background-color: #0085d5;
+    color:#f6f6f6;
+}
+
+.info-text {
+    font-size: 14px;
+    color: #0085d5;
+}
+
+.info-danger{
+    font-size: 14px;
+    color: red;
+}
+
+.singleMsg{
+    margin-top: 10px;
+}
+
+#linkBlue:disabled,
+#btnBlue:disabled{
+    outline: none;
+    cursor: not-allowed ;
+}
+
+.light-grey-box{
+    background-color: #f6f6f6;
+}
+
+.marginTop30{
+
+    margin-top: 50px !important;
+}
+
+.top-grey-border{
+   border-top: 2px solid #f6f6f6;;
+}
+
+.certBtnEnabled{
+	float:left;
+	font-size:14px;
+	font-family:Roboto-medium, Arial, Helvetica, sans-serif;
+	color:#0085D5;
+/* 	opacity:0.3; */
+	outline:none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.certBtnDisabled{
+	float:left;
+	font-size:14px;
+	font-family:Roboto-medium, Arial, Helvetica, sans-serif;
+	color:#0085D5;
+	opacity:0.3;
+	outline:none;
+  user-select: none;
+  pointer-events: none;
+}
+
+#coursesTileContainer .courseTile {
+   min-height: 100%!important;
+}
+
+.main-container-100vh {
+    min-height: 100vh !important;
+    height: 100%;
+  }
+  
+  .middleWrapper {
+    height: 100%!important;
+   }

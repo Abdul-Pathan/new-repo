@@ -1,0 +1,111 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+<div class="main-container-100vh">
+	<div id="wrapper" class="headerWrapper01">
+		<div id="pageDesign">
+			<div id="headercontainer">
+				<div id="logo"><img [src]="agilent_logo" width="100%" /></div>
+			</div>
+		</div>
+	</div>
+	<div id="wrapper">
+		<div id="pageDesign">
+			<div id="middle">
+				<div id="left">
+					<div id="leftText01">{{'login_welcome' | translate}}</div>
+					<div id="leftText02">{{'welcome_title'|translate}}</div>
+					<div id="introText">{{"welcome_description" | translate }} </div>
+
+					<ng-container *ngIf="afterRegistrationMsg === 'Y'">
+						<div class="messageBox" id="successMsg">
+
+							<span>{{'registeration_success' | translate }}</span>
+						</div>
+					</ng-container>
+
+					<ng-container [ngSwitch]="httpLoginStatus">
+						<div id="middle" *ngSwitchCase="'error'">
+							<app-message *ngIf="httpLoginError" [messageType]="httpLoginError.type"
+								[titleText]="httpLoginError.heading" [description]="httpLoginError.message">
+							</app-message>
+						</div>
+					</ng-container>
+				</div>
+
+				<div id="right">
+					<form id="registerForm" autocomplete="off" [formGroup]="loginForm" (ngSubmit)="authenticateUser()">
+						<div id="formHeader">{{'login' | translate}}</div>
+						<div class="formElement">
+							<label for="emailID">{{'login_email' | translate}}</label>
+							<div id="requiredFieldText"
+								*ngIf="loginForm.get('userName').touched && loginForm.get('userName').hasError('required')">
+								{{'login_enter_email' | translate}}</div>
+							<div id="requiredFieldText"
+								*ngIf="loginForm.get('userName').touched && loginForm.get('userName').hasError('email')">
+								{{ 'invalid_email' | translate }}
+							</div>
+							<input type="email" id="userName" formControlName="userName"
+								(keydown.space)="$event.preventDefault();" trimValue autocomplete="off" maxlength="500"
+								tabindex="1" placeholder="{{'login_enter_email' | translate}}">
+						</div>
+
+						<div class="formElement">
+							<label for="Password">{{'login_password' | translate}}</label>
+							<div id="requiredFieldText"
+								*ngIf="loginForm.get('password').touched  && loginForm.get('password').hasError('required') ">
+								{{'login_enter_password' | translate}} </div>
+							<input #passwordInputRef type="password" id="password" [type]="hide ? 'password' : 'text'"
+								name="password" (keydown.space)="$event.preventDefault();" formControlName="password"
+								maxlength="100" autocomplete="off" tabindex="2"
+								placeholder="{{'login_enter_password' | translate}}">
+							<div id="showPasswordBtn" [ngClass]="hide ? 'hide-password' : 'show-password'"
+								(click)="togglePasswordMode()"></div>
+							<div id="forgetPasswordBtn" (click)="navigateToForgotPassword()"
+								routerLink="/forgotpassword">{{'login_forgot_password' | translate}}</div>
+						</div>
+
+						<div class="formElement" *ngIf="loginCount >= 2">
+							<ngx-recaptcha2 [siteKey]="siteKey" (reset)="handleReset()" (expire)="handleExpire()"
+								(load)="handleLoad()" (success)="handleSuccess($event)" [useGlobalDomain]="false"
+								[size]="size" [hl]="lang" [theme]="theme" [type]="captchType"
+								formControlName="recaptcha">
+							</ngx-recaptcha2>
+						</div>
+
+						<div class="formElement">
+							<button type="submit" form="registerForm" [disabled]="loginProgress ? true : false"
+								class="submitBtn" id="logInBtn" tabindex="3"><img *ngIf="loginProgress"
+									src="assets/images/ray_spinner.svg" height="20px" width="20px">
+								{{'login_now' | translate}}
+							</button>
+
+							<button type="button" class="submitBtn" id="registerBtn" (click)="register()"
+								tabindex="4">{{'login_register_now' | translate}}
+							</button>
+
+						</div>
+						<div class="formElement bg-light py-2">{{'auth_havingProblem_login_in' |translate}}<a
+								href="mailto:{{mail_for_spain}}"> {{mail_for_spain}}</a>
+						</div>
+					</form>
+					<div id="instuctionBox">
+						<ul>
+							<li>
+								{{'login_details' | translate}}
+								<a [href]="policyLink" target="privacy"
+									id="policyBtn">{{'login_privacy' | translate}}</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="pageDesign">
+			<div class="middle mb-3 p-3">
+				<div id="left">
+					<app-third-parties></app-third-parties>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<app-footer></app-footer>

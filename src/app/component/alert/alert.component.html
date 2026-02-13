@@ -1,0 +1,17 @@
+<ng-container [ngSwitch]="messageType">
+    <div class="messageBox" id="successMsg" *ngSwitchCase="'success'" >
+   <!--  <span id="messageHeading">{{ titleText ? titleText : 'success' | translate}}!</span><br/> -->{{description}}
+    </div>
+
+    <div class="messageBox" id="infoMsg" *ngSwitchCase="'info'">
+        <!-- <span id="messageHeading">{{ titleText ? titleText : 'Information!'}}</span><br/> -->{{description}}
+    </div>
+
+    <div class="messageBox" id="errorMsg" *ngSwitchCase="'error'">
+        <!-- <span id="messageHeading">{{ titleText ? titleText : 'Error!'}}</span><br/> -->{{description}}
+    </div>
+
+    <div class="messageBox" id="warningMsg" *ngSwitchCase="'warn'">
+        <!-- <span id="messageHeading">{{ titleText ? titleText : 'Warning!'}} </span><br/> -->{{description}}
+    </div>
+</ng-container>

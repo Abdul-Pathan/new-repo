@@ -1,0 +1,171 @@
+<div class="main-container-100vh">
+<app-main-header></app-main-header>
+<div id="wrapper" class="headerWrapper02">
+    <div id="pageDesign">
+        <div id="backBtn" tabindex="10" (click)="cancel()"></div>
+        <div id="headercontainer">{{'profile' | translate}}
+        </div>
+    </div>
+</div>
+
+<div id="wrapper" class="middleWrapper">
+    <div id="pageDesign">
+        <div id="middle">
+            <div id="profileContainer" *ngIf="httpProfileGetState === 'error'">
+                <div class="messageBox" id="errorMsg">
+                    <span id="messageHeading"> {{'error' | translate}}</span><br />
+                   {{ 'loadingError' | translate }}
+                </div>
+            </div>
+
+            <div id="profileContainer" *ngIf="httpProfileGetState === 'in_progress'">
+                <!--  <h2>Loading profile details...</h2> -->
+                <div class="messageBox" id="infoMsg">
+                   <!--  <span id="messageHeading"> {{ 'information' | translate }} </span><br /> -->
+                    {{ 'loadingProfile' | translate }}
+                </div>
+            </div>
+
+            <div id="profileContainer" *ngIf="httpProfileGetState === 'completed'">
+                <form id="profileForm" accept-charset="utf-8" [formGroup]="profileForm">
+                    <div class="formElement">
+                        <label for="userName">{{'register_fullname' | translate}}<span id="essential"> *</span></label>
+
+                        <div class="formElementInner">
+                            <input type="text" id="firstName" trimValue maxlength="100" formControlName="firstName"
+                                autocomplete="off" name="firstName" tabindex="1"  placeholder="{{'register_firstname' | translate}}"
+                                required />
+                            <input type="text" id="lastName" trimValue formControlName="lastName" autocomplete="off"
+                                name="lastName" tabindex="2" maxlength="100" placeholder="{{'register_lastname' | translate}}" required />
+                        </div>
+                        <div id="requiredFieldText" *ngIf="validateName()?.message">{{ validateName()?.message}}</div>
+                        <div id="requiredFieldText" *ngIf="!validateName()?.message">&nbsp;</div>
+
+
+                    </div>
+
+                    <div class="formElement">
+                        <label for="emailID">{{'login_email' | translate}}<span id="essential"> *</span></label>
+
+                        <input type="email" formControlName="email" id="emailID" class="readOnlyTextInput"
+                            autocomplete="off" name="emailID" tabindex="3" value="Enter email" maxlength="500" required readonly />
+                        <div id="requiredFieldText">&nbsp;</div>
+
+                        <div id="requiredFieldText"
+                            *ngIf="profileForm.get('email').touched && profileForm.get('email').hasError('required')">
+                            {{'field_required' | translate}}.</div>
+                        <div id="requiredFieldText" *ngIf="profileForm.get('email').hasError('maxlength')">
+                            {{'maxLength_exceed' | translate}}.</div>
+                        <div id="requiredFieldText" *ngIf="profileForm.get('email').hasError('email')">{{'invalid_email' | translate}}
+                        </div>
+                    </div>
+
+                    <div class="formElement">
+                      <label for="telephone">{{'user.telephone' | translate}}<span id="essential"> *</span></label>
+
+                      <input type="tel" formControlName="mobileNumber" id="telephone"
+                          autocomplete="off" name="telephone" tabindex="3"  required  />
+                      <div id="requiredFieldText">&nbsp;</div>
+
+                      <div id="requiredFieldText"
+                          *ngIf="profileForm.get('mobileNumber').touched && profileForm.get('mobileNumber').hasError('required')">
+                          {{'field_required' | translate}}.</div>
+                      <div id="requiredFieldText" *ngIf="profileForm.get('mobileNumber').hasError('pattern')">{{'invalid_mobile' | translate}}
+                      </div>
+                  </div>
+
+                  <div class="formElement">
+                    <label for="city">{{'city' | translate | titlecase}}</label>
+                    <input type="text" formControlName="city" id="city" autocomplete="off" name="city" tabindex="5"  />
+                    <div id="requiredFieldText">&nbsp;</div>
+                    <div id="requiredFieldText" *ngIf="profileForm.get('city').hasError('maxlength')">
+                        {{'validation_maximum_character_length' | translate }}
+                    </div>
+                  </div>
+                    
+                  <div class="formElement">
+                        <label for="countryCode" id="country" [ngClass]="highLigth('countryCode')">{{'register_country' | translate}}<span
+                                id="essential">*</span></label>
+
+
+                        <select formControlName="countryCode" id="countryCode" name="countryCode" required tabindex="4">
+                            <option [value]="country.countryCode" *ngFor="let country of countries$ | async">
+                                {{country.countryName}}</option>
+                        </select>
+                        <div id="requiredFieldText"
+                            *ngIf="!profileForm.get('countryCode').touched && profileForm.get('countryCode').hasError('required')">
+                            &nbsp;</div>
+                        <div id="requiredFieldText"
+                            *ngIf="profileForm.get('countryCode').touched && profileForm.get('countryCode').hasError('required')">
+                            {{'field_required' | translate}}.</div>
+                    </div>
+
+
+                    <div class="formElement">
+                        <label for="institutionLab">{{'register_institution_lab' | translate}} <span id="essential"> *</span></label>
+                        <input type="text" id="institutionLab" formControlName="institution"
+                            autocomplete="off" name="institutionLab" tabindex="7" />
+                            <div id="requiredFieldText"
+                            *ngIf="profileForm.get('institution').touched && profileForm.get('institution').hasError('required')">
+                            {{'field_required' | translate}}.</div>
+                    </div>
+                    <div class="formElement">
+                        <label for="dni">{{'dni' | translate}}</label>
+                        <input type="text" id="dni" formControlName="dniNumber" 
+                        autocomplete="off" name="dni" tabindex="8"/>
+                    </div>
+
+                    <div class="formElement">
+                        <ng-container [ngSwitch]="httpProfilePutState">
+                            <button *ngSwitchCase="'in_progress'" type="submit" class="submitBtn" id="submitBtn"
+                                [disabled]="true">
+                                <img src="assets/images/ray_spinner.svg" height="20px" width="20px">
+                            </button>
+                            <button *ngSwitchDefault (click)="saveUserDetails()" type="submit" class="submitBtn" [disabled]="profileForm.invalid"
+                                id="submitBtn"> {{'save' | translate}}
+                            </button>
+                        </ng-container>
+
+                        <div id="cancelBtn" href="javascript:;" (click)="cancel()" tabindex="9">{{'cancel' | translate}}</div>
+                    </div>
+                </form>
+            </div>
+
+            <ng-container [ngSwitch]="httpProfilePutState">
+                <div id="middle" *ngSwitchCase="'completed'">
+                    <div class="messageBox" id="successMsg">
+                       <!--  <span id="messageHeading">{{'success' | translate}}!</span><br /> -->{{ 'profile_updated' | translate }}
+                    </div>
+                </div>
+                <div id="middle" *ngSwitchCase="'error'">
+                    <div *ngIf="httpPutError &&  httpPutError.status === 400 ">
+                        <!--  {{ httpPutError.title }} -->
+                        <div class="messageBox" id="errorMsg">
+                            <!-- <span id="messageHeading">{{'error' | translate }}</span><br /> -->{{ httpPutError.title }}
+                        </div>
+                    </div>
+                    <div *ngIf="httpPutError &&  httpPutError.status !== 400 ">
+                        <div class="messageBox" id="errorMsg">
+                            <!-- <span id="messageHeading"> {{'error' | translate }} </span><br /> --> {{ 'profile_update_failure' | translate }}
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+       <!--  <div id="copyRightsTextInnerPage">{{'copyRight' | translate}}</div> -->
+    </div>
+</div>
+
+</div>
+<div id="pageDesign" class="third-party-banner">
+    <div id="">
+    <div class="pageDesign bg-light">
+      <div class="middle mb-3 p-3">
+        <div id="left">
+          <app-third-parties></app-third-parties>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

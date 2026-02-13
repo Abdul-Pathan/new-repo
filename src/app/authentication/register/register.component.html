@@ -1,0 +1,230 @@
+<div class="main-container-100vh">
+  <div id="wrapper">
+    <div id="pageDesign">
+      <div id="headercontainer">
+        <div id="logo"><img [src]="agilent_logo" width="100%" /></div>
+      </div>
+      <div id="middle">
+        <div id="left">
+          <div id="leftText01">{{'login_welcome' | translate}}</div>
+          <div id="leftText02">{{'welcome_title'|translate}}</div>
+          <div id="introText">{{"welcome_description" | translate }} </div>
+          <ng-container [ngSwitch]="registrationProgress">
+            <div *ngSwitchCase="'error'">
+              <div *ngIf="httpRegistrationError">
+                <div class="messageBox" id="errorMsg">
+                  <!-- <span id="messageHeading">{{'error' | translate}}</span><br /> -->
+                  {{ httpRegistrationError.message }}
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+        <div id="right">
+          <form id="registerForm" autocomplete="off" [formGroup]="registerForm">
+            <div id="formHeader">{{'register' | translate }}
+              <p class="marked-label"><span id="essential" >*&nbsp;</span>{{ 'mandatory_form_fields'| translate }} </p>
+            </div>
+            <div class="formElement">
+              <label for="userName" [ngClass]="highLigth('firstName')">{{'register_fullname' | translate}}<span
+                  id="essential"> *</span></label>
+              <div id="requiredFieldText">{{ validateName()?.message }}</div>
+              <div>
+                <div class="formElementInner" id="firstName">
+                  <input type="text" formControlName="firstName" trimValue maxlength="100" autocomplete="off"
+                    name="userName" tabindex="1"  placeholder="{{'register_firstname' | translate}}" required />
+                </div>
+
+                <div class="formElementInner" id="lastName">
+                  <input type="text" formControlName="lastName" trimValue maxlength="100" autocomplete="off"
+                    name="userName" tabindex="1"  placeholder="{{'register_lastname' | translate}}" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="formElement">
+              <label for="emailID" [ngClass]="highLigth('email')">{{'login_email' | translate}}<span id="essential">
+                  *</span></label>
+              <div id="requiredFieldText"
+                *ngIf="registerForm.get('email').touched && registerForm.get('email').hasError('required')">
+                {{'field_required' | translate}}
+              </div>
+              <div id="requiredFieldText" *ngIf="registerForm.get('email').hasError('maxlength')">
+                {{'validation_maximum_character_length' | translate }}
+              </div>
+              <div id="requiredFieldText" *ngIf="registerForm.get('email').hasError('email')">
+                {{'invalid_email'| translate }}
+              </div>
+              <input type="email" id="emailID" autocomplete="off" (keydown.space)="$event.preventDefault()"
+                formControlName="email" maxlength="500" name="emailID" tabindex="2"
+                placeholder="{{'login_enter_email' | translate}}" required />
+            </div>
+
+            <div class="formElement">
+              <label for="Password" [ngClass]="highLigth('password')">{{'login_password' | translate}}<span
+                  id="essential"> *</span></label>
+
+              <div id="requiredFieldText"
+                *ngIf="registerForm.get('password').touched &&registerForm.get('password').hasError('required')">
+                {{'field_required' | translate}}.
+              </div>
+
+              <input #passwordInputRef id="password" [type]="hide ? 'password' : 'text'" autocomplete="new-password"
+                formControlName="password" (keydown.space)="$event.preventDefault()" maxlength="100" name="password"
+                tabindex="3" placeholder="{{'login_enter_password' | translate}}" required />
+
+              <div id="showPasswordBtn" [ngClass]="hide ? 'hide-password' : 'show-password'" (click)="togglePasswordMode()"></div>
+              <div id="requiredFieldText"
+                [ngStyle]="{ color: registerForm.get('password').touched && registerForm.get('password').hasError('pattern') ? '#D6001C':'black' }">
+                {{'register_8_12characters' | translate}}
+              </div>
+            </div>
+
+            <div class="formElement">
+              <label for="Password" [ngClass]="highLigth('confirmPassword')">{{'register_confirmpass' | translate}}<span
+                  id="essential"> *</span></label>
+              <div id="requiredFieldText" *ngIf="
+                  registerForm.get('confirmPassword').touched &&
+                  registerForm.get('confirmPassword').hasError('required')
+                ">
+                {{'field_required' | translate}}.
+              </div>
+
+              <div id="requiredFieldText" *ngIf="registerForm.hasError('passwordMisMatch')">
+                {{'register_password_equality' | translate}}
+              </div>
+              <input type="password" (keydown.space)="$event.preventDefault()" id="confirmPassword"
+                autocomplete="off" formControlName="confirmPassword" maxlength="100" name="password" tabindex="3"
+                placeholder="{{'register_repeatpass' | translate}}" required
+                />
+            </div>
+
+            <div class="formElement">
+              <label for="country" [ngClass]="highLigth('country')"> {{'register_country'|translate}} <span
+                  id="essential"> *</span></label>
+              <div id="requiredFieldText"
+                *ngIf="registerForm.get('country').touched && registerForm.get('country').hasError('required')">
+                {{'field_required' | translate}}.
+              </div>
+
+              <select formControlName="country" id="country" name="country" required tabindex="4">
+                <option [value]="null" selected disabled>{{'register_select_country' | translate}}</option>
+                <option [value]="country.countryCode" *ngFor="let country of countries$ | async">
+                  {{ country.countryName | titlecase |lowercaseCountryWords }}</option>
+              </select>
+            </div>
+
+            <div class="formElement">
+              <label for="institutionLab" [ngClass]="highLigth('institutionLab')">{{'register_institution_lab' |
+                translate}} <span id="essential"> *</span></label>
+              <div id="requiredFieldText"
+                *ngIf="registerForm.get('institutionLab').touched && registerForm.get('institutionLab').hasError('required')">
+                {{'field_required' | translate}}
+              </div>
+              <input type="text" id="institutionLab" formControlName="institutionLab" trimValue maxlength="100"
+                autocomplete="off" name="institutionLab" tabindex="5" 
+                placeholder="{{'register_institution_lab' | translate}}" />
+            </div>
+
+            <div class="formElement">
+              <label for="dni" [ngClass]="highLigth('dni')">{{'dni' | translate}}</label>
+            
+              <input type="text" id="dni" formControlName="dni" trimValue maxlength="100" autocomplete="off" name="dni"
+                tabindex="5"  placeholder="{{'dni' | translate}}" />
+                <label class="text-info">Sólo si requiere créditos oficiales </label>
+            </div>
+
+            <div class="formElement">
+              <label for="telephone" [ngClass]="highLigth('telephone')"> {{'user.telephone' | translate}} 
+                <span id="essential"> *</span>
+              </label>
+              <div id="requiredFieldText"
+                *ngIf="registerForm.get('telephone').touched && registerForm.get('telephone').hasError('required')">
+                {{'field_required' | translate}}
+              </div>
+              <div id="requiredFieldText" *ngIf="registerForm.get('telephone').hasError('pattern')">
+                {{'invalid_mobile'| translate }}
+              </div>
+              <div id="requiredFieldText" *ngIf="registerForm.get('telephone').hasError('maxlength')">
+                {{'validation_maximum_character_length' | translate }}
+              </div>
+              <input type="tel" id="telephone" formControlName="telephone" trimValue autocomplete="off" name="telephone"
+                required tabindex="6"  placeholder="{{'user.telephone' | translate}}" />
+            </div>
+            <div class="formElement">
+              <label for="city" [ngClass]="highLigth('city')">{{'city' | translate | titlecase}} </label>
+              <div id="requiredFieldText" *ngIf="registerForm.get('city').hasError('maxlength')">
+                {{'validation_maximum_character_length' | translate }}
+              </div>
+              <input type="text" id="city" formControlName="city" trimValue maxlength="100"
+                autocomplete="off" name="city" tabindex="5" 
+                placeholder="{{'city' | translate | titlecase}}" />
+            </div>
+
+            <div class="formElement d-inline-flex">
+              <input type="checkbox" id="Agilent_representative" class="checkBox" formControlName="contactPermission"
+                autocomplete="off" name="Agilent_representative" tabindex="7"  placeholder="" />
+              <label for="Agilent_representative" class="checkBoxLable">{{'user.contact_permission' | translate}} </label>
+            </div>
+
+            <div class="formElement">
+              <label for="comments">{{ 'user.comments' | translate }}</label>
+              <textarea id="comments" name="comments" id="comments" formControlName="comments" autocomplete="off"
+                tabindex="8"  placeholder=""></textarea>
+            </div>
+
+            <div class="formElement d-inline-flex">
+              <input type="checkbox" id="receive_updates" formControlName="receiveUpdates" class="checkBox"
+                autocomplete="off" name="receive_updates" tabindex="9"  placeholder="" />
+              <label for="receive_updates" class="checkBoxLable">{{'receive_updates' | translate }}</label>
+            </div>
+
+            <div class="formElement">
+              <label class="disclaimer text-secondary">
+                {{'disclaimer_text' | translate}}: <a href="www.agilent.com/home/privacy-policy">www.agilent.com/home/privacy-policy</a>
+              </label>
+            </div>
+            <div class="formElement">
+              <ngx-recaptcha2 [siteKey]="siteKey" (reset)="handleReset()" (expire)="handleExpire()" (load)="handleLoad()"
+                (success)="handleSuccess($event)" [useGlobalDomain]="false" [size]="size" [hl]="lang" [theme]="theme"
+                [type]="capchaType" formControlName="recaptcha">
+              </ngx-recaptcha2>
+            </div>
+
+            <div class="formElement">
+              <ng-container [ngSwitch]="registrationProgress">
+                <button *ngSwitchCase="'in_progress'" type="submit" class="submitBtn" id="submitBtn">
+                  <img src="assets/images/ray_spinner.svg" height="20px" width="20px" />
+                </button>
+                <button *ngSwitchDefault (click)="registerUser()" [disabled]="this.registerForm.invalid ? true : false"
+                  type="submit" class="submitBtn" [style.cursor]="this.registerForm.invalid ? 'not-allowed' : 'pointer'"
+                  id="submitBtn">
+                  {{'register' | translate}}
+                </button>
+              </ng-container>
+
+              <div id="loginTextContainer">
+                <div id="loginText">{{'register_account' | translate}}</div>
+                <div id="loginBtn" (click)="navigateToLogin()">{{'login_now' | translate}}</div>
+              </div>
+            </div>
+            <div class="formElement bg-light py-2">{{'auth_havingProblem_login_in' |translate}} <a
+                href="mailto:{{mail_for_spain}}"> {{mail_for_spain}}</a>
+            </div>
+          </form>
+        </div>
+        <!--  <div id="copyRightsText">
+          {{'copyRight' | translate}}
+        </div> -->
+      </div>
+    </div>
+    <div id="pageDesign">
+      <div class="middle mb-3 p-3">
+        <div id="left">
+          <app-third-parties></app-third-parties>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

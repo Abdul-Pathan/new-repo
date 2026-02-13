@@ -1,0 +1,85 @@
+<div class="main-container-100vh">
+  <app-main-header></app-main-header>
+<div id="wrapper" class="headerWrapper02">
+  <div id="pageDesign">
+    <div id="backBtn" tabindex="10" (click)="backCourses()"></div>
+    <div id="headercontainer">{{'course' | translate}} : {{lauchedCourse ? lauchedCourse.courseName : 'NA'}}
+    </div>
+  </div>
+</div>
+
+<div id="wrapper" class="middleWrapper">
+  <div id="pageDesign">
+    <div id="middle">
+      <ng-container *ngIf="loadCoursesHttpStatus === 'in_progress'">
+        <div id="middle">
+          <div class="messageBox" id="infoMsg">
+            <!-- <span id="messageHeading"> {{'information' | translate}} </span><br /> -->
+            <!-- Loading course details... -->
+            {{ 'loadingCourse'| translate}}
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="loadCoursesHttpStatus === 'error'">
+        <div>
+          <div class="singleMsg">
+            {{ 'courseDetailsFailure'| translate}}
+          </div>
+        </div>
+      </ng-container>
+
+
+
+      <div class="singleMsg" *ngIf="loadCoursesHttpStatus === 'completed'">
+        {{'courseDetails1' | translate}}<br /> {{'courseDetails2' | translate}}
+        <br />
+
+        <div class="scoreDivgreen" *ngIf="finalscore != null">
+          {{'Yourscore' | translate}} {{finalscore}} {{'Your%score' | translate}}
+        </div>
+
+        <div class="scoreDiv" *ngIf="finalscore == null">
+          {{'score.not.submited' | translate}}
+          <div style="font-size: 20px; margin-top: 15px; margin-bottom: 10px; margin-left: 8px;">
+            <strong> {{'Note.score' | translate}}</strong> {{'step.score' | translate}}
+          </div>
+          <li class="giveleft">
+            {{'Note1.score' | translate}}
+          </li>
+          <li class="giveleft">
+            {{'Note2.score' | translate}}
+          </li>
+          <li class="giveleft">
+            {{'Note3.score' | translate}}
+          </li>
+          <li class="giveleft">
+            {{'Note4.score' | translate}}
+          </li>
+        </div>
+
+        <a id="cancelBtn" href="javascript:;" (click)="backCourses()" tabindex="9"> {{'backToCourses' | translate}} </a>
+      </div>
+
+
+
+
+
+    </div>
+  <!--   <div id="copyRightsTextInnerPage">{{'copyRight' | translate}}</div> -->
+  </div>
+   <!-- ///////////////modal/////////// -->
+
+</div>
+</div>
+
+<div id="wrapper">
+  <div class="pageDesign bg-light">
+    <div class="middle mb-3 p-3">
+      <div id="left">
+        <app-third-parties></app-third-parties>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

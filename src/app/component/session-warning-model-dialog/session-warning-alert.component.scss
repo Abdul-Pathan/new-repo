@@ -1,0 +1,55 @@
+
+.header-title {
+  background-color: #d3d1d1;
+  color: black;
+  font-size: 24px !important;
+}
+.content{
+    padding-top:45px;
+    padding-bottom: 45px;
+}
+.content p {
+  font-size: 16px !important;  
+}
+.content p span {
+  font-size: 24px !important;
+  font-weight: bold !important;
+}
+
+.buttons {
+  text-align: center;
+  background: white;
+}
+
+.buttons button {
+  width: 224px;
+  height: 34px;
+}
+.buttons button:first-child {
+  margin-right: 13px;
+}
+
+.buttons button#logout {
+  background-color: white;
+  color: #0085d5;
+  outline: 1px #0085d5 solid;
+  border: none;
+}
+
+.buttons button#keepLogin {
+  background-color: #0085d5;
+  color: white;
+  outline: 1px #0085d5 solid;
+  border: none;
+}
+
+.footer{
+ //outline: 2px solid gray;
+ //padding: 10px;
+}
+
+.footer p{
+  font-size: 12px;
+  color: gray;
+  text-align: left;
+}

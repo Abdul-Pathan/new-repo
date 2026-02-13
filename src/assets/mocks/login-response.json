@@ -1,0 +1,18 @@
+{
+    "tokenId" : "tushar.dev.test002@gmail.com",
+    "userId" : 178,
+    "employeeId" : null,
+    "login" : "tushar.dev.test002@gmail.com",
+    "firstName" : "Tushar",
+    "lastName" : "Khairnar",
+    "email" : "tushar.dev.test002@gmail.com",
+    "address" : null,
+    "language" : null,
+    "mobileNumber" : null,
+    "id_token" : "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0dXNoYXIuZGV2LnRlc3QwMDJAZ21haWwuY29tIiwiYXV0aCI6IlJPTEVfVVNFUiIsImV4cCI6MTYyNjg5MTYzNn0.5sL5n-Ug_snx9_5BTN9KqzOkLkhMPX7o7dVufrPoSOCcwhyKORLReWSoMx4693fIwByjG8tZTjIFEJ6K5gqw6g",
+    "countryCode" : "91",
+    "institution" : "",
+    "authorities" : [ {
+      "name" : "ROLE_USER"
+    } ]
+  }

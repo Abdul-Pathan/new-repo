@@ -1,0 +1,18 @@
+.submitBtn{
+    width: 160px !important;
+  }
+
+@media (max-width: 1132px) {
+    button#logInBtn, 
+    button#registerBtn{
+      width: 96% !important;
+  }
+
+  button#registerBtn {
+      margin-top: 10px !important;
+  }
+}
+
+  .main-container-100vh {
+    min-height: 100vh;
+  }

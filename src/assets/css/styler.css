@@ -1,0 +1,933 @@
+@font-face {
+  font-family: 'Roboto-regular';
+  src: url("../font/Roboto-Regular.ttf");
+}
+
+@font-face {
+  font-family: 'Roboto-Light';
+  src: url("../font/Roboto-Light.ttf");
+}
+
+@font-face {
+  font-family: 'Roboto-medium';
+  src: url("../font/Roboto-Medium.ttf");
+}
+
+@font-face {
+  font-family: 'Roboto-thin';
+  src: url("../font/Roboto-Thin.ttf");
+}
+
+@font-face {
+  font-family: 'Roboto-Italic';
+  src: url("../font/Roboto-Italic.ttf");
+}
+
+body {
+  margin: 0px;
+  padding: 0px;
+  font-family: 'Roboto-regular', Arial, Helvetica, sans-serif;
+}
+
+.blueBg {
+  background-color: #0085d5;
+}
+
+#wrapper {
+  float: left;
+  width: 100%;
+  margin: 0px;
+  padding: 0px;
+  text-align: center;
+  background-color: #0085d5;
+}
+
+.headerWrapper01 {
+  height: 80px !important;
+}
+
+.headerWrapper02 {
+  height: 40px !important;
+  background-color: #f1f1f1 !important;
+  color: #303030;
+  border-bottom: 2px solid #0085d580;
+}
+
+.eDisplayTable{
+  display: inline-table;
+}
+
+.middleWrapper {
+  /*height: 500px !important;*/
+  background-color: #ffffff !important;
+}
+
+#wrapper #pageDesign {
+  display: inline-block;
+  position: relative;
+  width: 90%;
+  max-width: 1194px;
+  text-align: left;
+}
+
+#wrapper #pageDesign #headercontainer {
+  width: 100%;
+  margin: 10px 0px 10px 0px;
+}
+
+#wrapper #pageDesign #headercontainer #logo {
+  float: left;
+  width: 6rem;
+}
+
+.headerWrapper01 #profileInfo {
+  position: relative;
+  float: right;
+  margin-top: 10px;
+}
+
+.headerWrapper01 #profileInfo > div {
+  float: right;
+}
+
+.headerWrapper01 #profileInfo #profileBtn {
+  width: 24px;
+  height: 24px;
+  background-image: url("../images/arrow_drop_down.svg");
+  background-repeat: no-repeat;
+  margin-top: 10px;
+  cursor: pointer;
+  margin-left: 0px;
+}
+
+.headerWrapper01 #profileInfo #profilePic {
+  margin-left: 10px;
+}
+
+.headerWrapper01 #profileInfo #profileIcon {
+  margin-top: 16px;
+  /* margin-top:10px; */
+  background-image: url("../images/person_outline-24px.svg");
+  background-repeat: no-repeat;
+  width: 24px;
+  height: 24px;
+}
+
+.headerWrapper01 #profileInfo #userName {
+  margin-top: 20px;
+  /* margin-top:12px; */
+  font-size: 14px;
+  color: #ffffff;
+}
+
+#wrapper #pageDesign #middle {
+  width: 100%;
+  float: left;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+#wrapper #pageDesign #middle #left {
+  float: left;
+  width: 65%;
+  color: #ffffff;
+  padding-top: 20px;
+}
+
+#wrapper #pageDesign #middle #left #leftText01 {
+  font-family: Roboto-Light, Arial, Helvetica, sans-serif;
+  font-size: 36px;
+}
+
+#wrapper #pageDesign #middle #left #leftText02 {
+  font-size: 52px;
+  font-family: Roboto-thin, Arial, Helvetica, sans-serif;
+  margin-top: 0px;
+}
+
+#wrapper #pageDesign #middle #left #introText {
+  font-size: 16px;
+  width: 80%;
+  font-family: Roboto-Light, Arial, Helvetica, sans-serif;
+  margin-top: 50px;
+}
+.messageBox {
+  font-size: 14px;
+  width: 75%;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+  margin-top: 30px;
+  background-color: #f1faf1;
+  padding: 15px 20px 15px 40px;
+  color: #303030;
+  background-repeat: no-repeat;
+  background-position: 12px 17px;
+  max-width: 640px;
+  /*display:none;*/
+}
+
+#successMsg {
+  background-image: url("../images/success.svg");
+  background-color: #f1faf1;
+  color: #303030;
+}
+
+#infoMsg {
+  background-image: url("../images/info.svg");
+  background-color: #eef7fc;
+  color: #0085d5;
+}
+
+#errorMsg {
+  background-image: url("../images/error.svg");
+  color: #d6001c;
+  background-color: #faf1f1;
+}
+
+#warningMsg {
+  background-image: url("../images/warning.svg");
+  background-color: #fcf5e4;
+  color: #303030;
+}
+
+#messageHeading {
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+}
+
+#wrapper #pageDesign #middle #right {
+  float: right;
+  width: 35%;
+  background-color: #ffffff;
+  padding-bottom: 10px;
+}
+
+#wrapper #pageDesign #middle #right form {
+  float: left;
+  margin: 20px 4% 0px 4%;
+  width: 92%;
+  color: #303030;
+}
+
+form #essential {
+  color: #d6001c;
+}
+
+form #formHeader {
+  font-size: 24px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+form .formElement {
+  float: left;
+  margin-bottom: 10px;
+  width: 100%;
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  position: relative;
+}
+
+#forgetPasswordBtn {
+  padding-top: 8px;
+  font-size: 13px;
+  color: #0085d5;
+  cursor: pointer;
+  float: left;
+}
+
+#forgetPasswordBtn:hover {
+  color: #00426a;
+  text-decoration: underline;
+}
+
+form .formElement input {
+  width: 96%;
+  padding: 0 2% 0 2%;
+  margin-top: 5px;
+  height: 30px;
+  border: #b1b3b3 1px solid;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+}
+
+form .formElement .formElementInner #firstName {
+  width: 44%;
+}
+
+form .formElement .formElementInner #lastName {
+  width: 44%;
+  float: right;
+}
+
+form .formElement #requiredFieldText {
+  float: right;
+  color: #d6001c;
+  font-size: 12px;
+  opacity: 0;
+}
+
+form .formElement #textInputInfo {
+  font-size: 12px;
+  color: #53565a;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+  margin-top: 5px;
+}
+
+form .formElementRequierd input {
+  border: #d6001c 1px solid;
+}
+
+form .formElementRequierd label {
+  color: #d6001c;
+}
+
+form .formElementRequierd #requiredFieldText {
+  opacity: 1;
+}
+
+/* form #showPasswordBtn {
+  width: 18px;
+  height: 12px;
+  position: absolute;
+  right: 2%;
+  top: 34px;
+  cursor: pointer;
+  background-image: url("../images/eye-solid-02.svg");
+} */
+
+.show-password {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 1%;
+  top: 32px;
+  cursor: pointer;
+  background-image: url("../images/eye-solid-02.svg") !important;
+  background-repeat: no-repeat !important;
+}
+
+.hide-password {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 1%;
+  top: 32px;
+  cursor: pointer;
+  background-image: url("../images/eye-slash-solid.svg") !important;
+  background-repeat: no-repeat !important;
+}
+
+form .formElement select {
+  width: 100%;
+  margin-top: 5px;
+  height: 30px;
+  border: #b1b3b3 1px solid;
+  padding: 0px 0px 0px 5px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url(../images/arrow-down-filled_1.svg);
+  background-repeat: no-repeat;
+  background-position: 98% 12px;
+  cursor: pointer;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+}
+
+form .formElement #placeholder1 {
+  color: red !important;
+}
+
+form .formElement input:focus,
+form .formElement select:focus {
+  outline: none;
+  border: #0085d5 1px solid;
+}
+
+form .submitBtn {
+  background-color: #0085d5;
+  width: 104px !important;
+  height: 37px !important;
+  cursor: pointer;
+  border: 1px #0085d5 solid !important;
+  color: #ffffff;
+  margin-right: 10px;
+  float: left;
+  outline: none;
+}
+
+form .submitBtn:hover {
+  background-color: #00426a;
+  border: 1px #00426a solid;
+}
+
+form #resetPasswordBtn {
+  width: 170px !important;
+}
+
+form #loginTextContainer {
+  float: left;
+  padding-top: 15px !important;
+}
+
+form #loginText {
+  float: left;
+  font-size: 14px;
+  color: #303030;
+  margin: 0px 7px 0px 0px;
+}
+
+form #loginBtn {
+  float: left;
+  font-size: 14px;
+  color: #0085d5;
+  cursor: pointer;
+  margin: 0px 7px 0px 0px;
+  outline: none;
+  user-select: none;
+}
+
+form #loginBtn:hover {
+  color: #00426a;
+  text-decoration: underline;
+}
+
+form #registerBtn {
+  width: 104px;
+  height: 37px;
+  cursor: pointer;
+  border: 1px #0085d5 solid;
+  background-color: #ffffff;
+  margin-right: 10px;
+  color: #0085d5;
+  float: left;
+}
+
+form #registerBtn:hover {
+  background-color: #edeff0;
+}
+
+form #cancelBtn {
+  cursor: pointer;
+  color: #0085d5;
+  float: left;
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+  margin: 15px 0px 0px 30px;
+  outline: none;
+  user-select: none;
+}
+
+form #cancelBtn:hover {
+  color: #00426a;
+  text-decoration: underline;
+}
+
+#copyRightsText {
+  position: fixed;
+  width: 100%;
+  font-size: 10px;
+  color: #ffffff;
+  padding: 10px 0px 20px 0px;
+  background-color: #0085d5;
+  bottom: 0;
+}
+
+#copyRightsTextInnerPage {
+  position: fixed;
+  width: 100%;
+  font-size: 10px;
+  color: #303030;
+  padding: 10px 0px 20px 0px;
+  background-color: #ffffff;
+  bottom: 0;
+}
+
+#instuctionBox {
+  float: left;
+  font-size: 13px;
+  color: #53565a;
+  width: 80%;
+  margin: 0px 10% 0px 4%;
+}
+
+#instuctionBox ul {
+  float: left;
+  padding: 0 0 0 15px;
+}
+
+#instuctionBox ul li {
+  float: left;
+  padding-bottom: 10px;
+}
+
+#policyBtn {
+  color: #0085d5;
+  cursor: pointer;
+}
+
+#policyBtn:hover {
+  color: #00426a;
+  text-decoration: underline;
+}
+
+#coursesTileContainer {
+  float: left;
+  width: 100%;
+  margin-top: 20px;
+}
+
+#coursesTileContainer .courseTile {
+  float: left;
+  width: 276px;
+  min-height: 280px;
+  margin-right: 22px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* #coursesTileContainer .courseTile #courceImage{
+	width:100%;
+	margin:0px;
+	padding:0px;
+	border:1% #C6C6C4 solid;
+	border-bottom:0px;
+	cursor:pointer;
+} */
+
+#coursesTileContainer .courseTile #courceImage {
+  width: 100%;
+  margin: 0px;
+  padding: 0px;
+  border: 1% #c6c6c4 solid;
+  border-bottom: 0px;
+  cursor: pointer;
+  height: 185px;
+  overflow-y: hidden !important;
+}
+
+#coursesTileContainer .courseTile #courceImage img {
+  width: 100%;
+  /* display: block;
+    max-width: 276px;
+    max-height: 185px;
+    width: auto;
+    height: auto; */
+}
+
+#coursesTileContainer .courseTile #playBtn {
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  left: 40%;
+  top: 22%;
+  background-image: url("../images/course_card_placeholder.svg");
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+#coursesTileContainer .courseTile #courceImage:hover #playBtn {
+  opacity: 1;
+}
+
+#coursesTileContainer .courseTile #statusBar {
+  width: 100%;
+  height: 5px;
+  background-color: #c6c6c4;
+  margin-top: -5px;
+  position: absolute;
+  z-index: 1;
+  top: 186px;
+}
+
+#coursesTileContainer .courseTile #statusBar02 {
+  width: 50%;
+  height: 5px;
+  background-color: #84bd00;
+  margin-top: -5px;
+  position: absolute;
+  z-index: 2;
+  top: 186px;
+  opacity: 0;
+}
+
+#coursesTileContainer .courseTile #courceText_01 {
+  width: 100%;
+  font-size: 16px;
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+  margin: 5px 0px 5px 0px;
+  color: #0085d5;
+  cursor: pointer;
+}
+
+#coursesTileContainer .courseTile #courceText_02 {
+  width: 100%;
+  font-size: 14px;
+  margin: 5px 0px 5px 0px;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+}
+
+#coursesTileContainer .courseTile .tileInner {
+  width: 100%;
+  float: left;
+  margin-top: 10px;
+}
+
+#coursesTileContainer .courseTile .tileInner #viewCertificateBtn {
+  float: left;
+  font-size: 14px;
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+  color: #0085d5;
+  /* opacity:0.3; */
+  outline: none;
+  user-select: none;
+}
+
+#coursesTileContainer .completed .tileInner #viewCertificateBtn {
+  opacity: 1;
+  cursor: pointer;
+}
+
+#coursesTileContainer .courseTile #courceText_01:hover,
+#coursesTileContainer .completed .tileInner #viewCertificateBtn:hover {
+  color: #00426a;
+  text-decoration: underline;
+}
+
+#coursesTileContainer .completed #statusBar {
+  background-color: #0085d5;
+}
+
+#coursesTileContainer .inProgress #statusBar {
+  background-color: #303030;
+}
+
+#coursesTileContainer .inProgress #statusBar02 {
+  opacity: 1;
+}
+
+#profileContainer {
+  width: 500px;
+  margin-top: 20px;
+  display: inline-block;
+}
+
+#profileContainer form .formElementInner {
+  width: 350px;
+  float: right;
+}
+
+#profileContainer form .formElement {
+  width: 100%;
+  float: right;
+}
+
+#profileContainer form .formElement:last-child {
+  width: 100%;
+  float: right;
+  margin-top: 20px;
+}
+
+#profileContainer form .formElement label {
+  float: left;
+  width: 150px;
+  margin-top: 5px;
+}
+
+#profileContainer form .formElement input {
+  width: 330px;
+  margin-top: 0px;
+  padding-left: 1%;
+  float: right;
+}
+
+#profileContainer form .formElementInner input {
+  width: 200px;
+  padding-left: 10px;
+  float: left;
+}
+
+#profileContainer form .formElement select {
+  width: 350px;
+  float: right;
+}
+
+#profileContainer form .formElement #cancelBtn {
+  width: auto;
+}
+
+#profileContainer form .formElement #selectBaseLine {
+  margin-left: 150px;
+  width: 430px;
+  color: #888b8d;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-bottom: -7px;
+  font-family: Roboto-Italic, Arial, Helvetica, sans-serif;
+  float: right;
+  text-align: right;
+}
+
+#profileContainer .formElement #submitBtn {
+  float: left;
+}
+
+#profileContainer form #requiredFieldText {
+  width: 100%;
+  text-align: right;
+}
+
+#profileContainer form .formElement #showPasswordBtn {
+  top: 10px;
+}
+
+#backBtn {
+  float: left;
+  width: 24px;
+  height: 24px;
+  background-image: url("../images/arrow_back-24px.svg");
+  margin: 9px 10px 0px 0px;
+  cursor: pointer;
+  outline: none;
+}
+
+.readOnlyTextInput {
+  border-color: #d0d0ce !important;
+  background-color: #d0d0ce;
+  color: #303030;
+}
+
+#profileInfo #profileMenu {
+  position: absolute;
+  right: 0px;
+  top: 40px;
+  width: 140px;
+  background-color: #0085d5;
+  padding: 20px 20px 5px 20px;
+  font-size: 13px;
+  font-family: Roboto-regular, Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  z-index: 100;
+}
+
+#profileInfo #profileMenu .profileMenu_btn {
+  margin: 0px 0px 10px 0px;
+  padding-bottom: 5px;
+  border-bottom: 1px #c6c6c4 solid;
+  cursor: pointer;
+  width: 90%;
+}
+
+#profileInfo #profileMenu .profileMenu_btn:last-child {
+  border-width: 0px;
+}
+
+.activationPage-btn {
+  background-color: #0085d5;
+  cursor: pointer;
+  border: 1px #0085d5 solid !important;
+  color: #ffffff;
+  padding: 10px 20px;
+  float: left;
+  font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 40px 10px 0px 0px;
+  outline: none;
+  user-select: none;
+}
+
+.activationPage-btn:hover {
+  background-color: #00426a;
+  border: 1px #00426a solid;
+}
+
+.singleMsg {
+  float: left;
+  margin-top: 40px;
+  font-size: 18px;
+  color: #303030;
+}
+
+@media (max-width: 1024px) {
+  #wrapper #pageDesign #middle #left #leftText01 {
+    font-size: 30px;
+  }
+
+  #wrapper #pageDesign #middle #left {
+    width: 60%;
+  }
+
+  #wrapper #pageDesign #middle #right {
+    width: 40%;
+  }
+
+  #wrapper #pageDesign #middle #right form {
+    margin: 20px 6% 0px 6%;
+    width: 88%;
+  }
+  #instuctionBox {
+    margin: 0px 10% 0px 5%;
+  }
+}
+
+@media (max-width: 950px) {
+  #coursesTileContainer {
+    float: none;
+    text-align: center;
+    display: inline-block;
+  }
+
+  #coursesTileContainer .courseTile {
+    text-align: left;
+    float:left;
+  }
+
+  /*
+#copyRightsText, #copyRightsTextInnerPage{
+	position:static;
+	float:left;
+	margin-bottom:10px;
+	text-align:center;
+	width:100% !important;
+}*/
+}
+
+@media (max-width: 850px) {
+  #wrapper #pageDesign #middle #left #leftText01 {
+    font-size: 25px;
+  }
+
+  #instuctionBox {
+    margin: 0px 10% 0px 6%;
+  }
+
+  #wrapper #pageDesign #middle #left #introText {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  #wrapper #pageDesign #middle #left {
+    width: 100%;
+  }
+
+  #wrapper #pageDesign #middle #right {
+    width: 100%;
+    float: left;
+    margin-top: 40px;
+    margin-bottom: 50px;
+  }
+
+  #wrapper #pageDesign #middle #left #introText {
+    margin-top: 20px;
+    display: none;
+  }
+
+  #wrapper #pageDesign #middle #left #leftText02 {
+    font-size: 40px;
+  }
+
+  #copyRightsText,
+  #copyRightsTextInnerPage {
+    width: 90%;
+    text-align: center;
+    background-color: green;
+    padding: 10px 0px 20px 0px;
+    bottom: 0px;
+  }
+
+  #copyRightsText {
+    background-color: #0085d5;
+  }
+
+  #copyRightsTextInnerPage {
+    background-color: #ffffff;
+  }
+
+  #profileContainer {
+    text-align: center;
+    width: 100%;
+  }
+
+  #profileContainer form {
+    text-align: left;
+    display: inline-block;
+  }
+
+  #profileContainer form .formElement {
+    width: 100%;
+  }
+
+  #profileContainer form .formElement label {
+    width: 140px;
+    margin-bottom: 5px;
+  }
+
+  #profileContainer form .formElementInner {
+    width: 100%;
+    float: left;
+  }
+
+  #profileContainer form .formElement input {
+    width: 95%;
+    float: left;
+    margin-top: 0px;
+    padding-left: 2%;
+  }
+
+  #profileContainer form .formElementInner input {
+    width: 40%;
+  }
+
+  #profileContainer form .formElement select {
+    width: 99%;
+    float: left;
+  }
+  #profileContainer form .formElement #selectBaseLine {
+    margin-left: 0px;
+    width: 99%;
+  }
+
+  #profileContainer form .formElement #showPasswordBtn {
+    top: 38px;
+  }
+
+  .messageBox {
+    width: 80%;
+  }
+}
+
+@media (max-width: 620px) {
+  #coursesTileContainer .courseTile {
+    margin-right: 0px;
+    float: none;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 360px) {
+  #wrapper #pageDesign #middle #left #leftText01 {
+    font-size: 24px;
+  }
+  #wrapper #pageDesign #middle #left #leftText02 {
+    font-size: 30px;
+  }
+
+  #wrapper #pageDesign #headercontainer #logo img {
+    width: 200px;
+    margin-top: 5px;
+  }
+  .headerWrapper01 #profileInfo #profileBtn {
+    margin-left: -5px;
+  }
+}
+
+@media (max-width: 837px) {
+.countryNameHide{
+display: none;
+}
+.userNameHide{
+  display: none;
+}
+.responsive {
+  width: 100%;
+  height: auto;
+}
+}

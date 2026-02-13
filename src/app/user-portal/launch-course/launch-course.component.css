@@ -1,0 +1,46 @@
+.submitBtn {
+    background-color: #0085D5;
+    width: 104px !important;
+    height: 37px !important;
+    cursor: pointer;
+    border: 1px #0085D5 solid !important;
+    color: #FFFFFF;
+    margin-right: 10px;
+    float: left;
+}
+
+#cancelBtn {
+    cursor: pointer;
+    color: #0085D5;
+    float: left;
+    font-family: Roboto-medium, Arial, Helvetica, sans-serif;
+    margin: 35px 0px 0px 0px;
+}
+
+
+.main-container-100vh {
+    min-height: 100vh !important;
+    height: 100%;
+  }
+
+  .middleWrapper {
+    height: 100%!important;
+   }
+
+
+   .scoreDiv {
+    font-size: 23px;
+    color: red;
+    margin-top: 20px;
+}
+.scoreDiv li {
+  font-size: 18px;
+}
+.scoreDivgreen{
+  font-size: 25px;
+    color: green;
+    margin-top: 20px;
+}
+.giveleft{
+  margin-left: 20px;
+}

@@ -1,0 +1,12 @@
+<div class="agilent-model">
+    <h3>{{'logout' | translate}}</h3>
+    <div class="content">
+        <h4>{{'want_logout' | translate}}</h4>
+    </div>
+
+    <div class="footer">
+      <button  class="cancel" (click)="close()">{{'cancel' | translate}}</button>
+      <!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+      <button class="confirm" (click)="confirm()">{{'logout' | translate}}</button>
+    </div>
+</div>

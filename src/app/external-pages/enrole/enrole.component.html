@@ -1,0 +1,46 @@
+<div id="wrapper" class="headerWrapper01">
+	<div id="pageDesign">
+        <div id="headercontainer">
+           <div id="logo"><img src="./assets/images/logo.svg"></div>
+        </div>
+	</div>
+</div>
+<div id="wrapper">
+    <div id="pageDesign">
+		<div id="middle">
+			<div id="left">
+				<div id="leftText01">{{'login_welcome' | translate}}</div>
+				<div id="leftText02">{{'welcome_title'|translate}}</div>
+				<div id="introText">{{"welcome_description" | translate }} </div>
+			</div>
+			<div id="right">
+				<form id="loginForm" action="" method="">
+					<div class="formElement">
+            <figure class="banner-image">
+              <img src="./assets/images/2020-04-13_17-55-20.png">
+            </figure>
+					</div>
+					<div class="formElement">
+            <button type="submit" class="submitBtn" id="logInBtn" value="Enroll course" tabindex="3"
+            [routerLink]="['/login']" [queryParams]="{ courseId: courseId }"> {{'enrole.now' | translate}}</button>
+					</div>
+				</form>
+				<div id="instuctionBox">
+					<ul>
+						<li>{{'enrole.li1.ms1' | translate}}<strong><em style="font-style: italic !important;"> &nbsp;{{'enrole.li1.ms2' | translate}}</em></strong>&nbsp;{{'enrole.li1.ms3' | translate}}</li>
+						<li>{{'enrole.li2.ms1' | translate}}<strong><em style="font-style: italic !important;">&nbsp;{{'enrole.li2.ms2' | translate}}</em></strong>&nbsp;{{'enrole.li2.ms3' | translate}} </li>
+						<li>{{'enrole.li3.ms1' | translate}}<strong><em style="font-style: italic !important;;">&nbsp;{{'enrole.li3.ms2' | translate}} </em></strong>&nbsp;{{'enrole.li3.ms3' | translate}}</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="pageDesign">
+		<div class="middle mb-3 p-3">
+		<div id="left">
+		<app-third-parties></app-third-parties>
+		</div>
+		</div>
+		</div>
+</div>
+<app-footer></app-footer>

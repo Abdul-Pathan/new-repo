@@ -1,0 +1,12 @@
+{
+    "appTitle:":"Agilent learning managament system",
+    "server": "",
+    "backend":"http://13.234.211.232/lms/api/",
+    "domain":"http://13.234.211.232/agilent/lmsuser/",
+    "batchId": 3001,
+    "batchName": "Agilent batch",
+    "storageTokens":{   
+                        "userObj":"",
+                        "authKey":""
+                    }
+}

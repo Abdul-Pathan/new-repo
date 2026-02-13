@@ -1,0 +1,20 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 12
+    commands:
+      - npm install -g @angular/cli
+      - npm update
+      - ng update
+  build:
+    commands:
+      - ng build --configuration=$BUILD_ENV --build-optimizer
+  post_build:
+    commands:
+      - echo Build completed on `date`
+artifacts:
+  files:
+    - '**/*'
+  base-directory: 'dist/AgilentLmsUser'
+  discard-paths: no

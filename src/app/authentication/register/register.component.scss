@@ -1,0 +1,41 @@
+select {
+  width: 98% !important;
+}
+
+@media (max-width: 1024px) {
+  button#submitBtn {
+    width: 96% !important;
+  }
+}
+
+#wrapper #pageDesign #middle #right {
+  margin-bottom: 30px;
+}
+
+
+#receive_updates,
+#Agilent_representative{
+  display: inline-block !important;
+  width: initial !important;
+  height: 20px;
+  vertical-align: top;
+  margin-top: initial;
+  cursor: pointer;
+}
+
+.checkBoxLable{
+  padding-left: 5px !important;
+}
+
+form .formElement textarea {
+  display: inline !important;
+  width: 96% !important;
+}
+
+.main-container-100vh {
+  min-height: 100vh;
+}
+
+.marked-label {
+  margin-top: 7px;
+}

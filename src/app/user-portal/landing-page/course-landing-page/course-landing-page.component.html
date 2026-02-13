@@ -1,0 +1,105 @@
+<div class="main-container-100vh">
+<app-main-header></app-main-header>
+<div id="wrapper" class="middleWrapper">
+  <div id="pageDesign">
+    <div id="middle">
+      <h4>Welcome {{ userObj?.firstName + " " + userObj?.lastName }}</h4>
+
+      <ng-container *ngIf="loadCoursesHttpStatus === 'in_progress'">
+        <div id="middle">
+          <div class="messageBox" id="infoMsg">
+            <span id="messageHeading">Information!</span><br />Loading course
+            details...
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="loadCoursesHttpStatus === 'completed'">
+       
+            <div id="middle" *ngIf="userCourse">
+                <div id="coursesTileContainer">
+                  <div class="courseTile">
+                    <div id="courceImage" (click)="launchCourse(userCourse?.course)">
+                      <img
+                        [alt]="userCourse?.course?.courseName"
+                        [src]="
+                          userCourse?.course?.courseImageUrl
+                            ? userCourse.course.courseImageUrl
+                            : 'assets/images/2020-04-13_17-55-20.png'
+                        "
+                      />
+                      <div id="playBtn" (click)="launchCourse(userCourse?.course)"></div>
+                    </div>
+                    <div id="statusBar"></div>
+                    <div id="statusBar02"></div>
+                    <div id="courceText_01" (click)="launchCourse(userCourse?.course)">
+                      {{ userCourse?.course.courseName }}
+                      <!-- Agilent course title will appear here in single line or in two lines -->
+                    </div>
+                    <div class="tileInner">
+                    </div>
+                  </div>
+                </div>
+              </div>
+        <br />
+        <ng-container *ngTemplateOutlet="viewAllCourse"></ng-container>
+      </ng-container>
+
+      <ng-container *ngIf="loadCoursesHttpStatus === 'error' && httpError">
+        <div
+          *ngIf="
+            httpError.status === 404 || httpError.status === 400;
+            else unexpectedError
+          "
+          id="middle"
+        >
+          <div class="singleMsg">
+            Currently there are no courses available to this region.
+          </div>
+          <br />
+          <ng-container *ngTemplateOutlet="viewAllCourse"></ng-container>
+        </div>
+      </ng-container>
+
+
+    </div>
+  </div>
+ 
+</div>
+</div>
+<div id="wrapper">
+  <div class="pageDesign bg-light">
+    <div class="middle mb-3 p-3">
+      <div id="left">
+        <app-third-parties></app-third-parties>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
+
+
+<ng-template #viewAllCourse>
+<!--
+  ng-template reference is used to reuse html block at muliple places on the component template
+-->
+  <div class="marginTop30 top-grey-border">
+    <p>To find all the courses click below</p>
+    <button
+      type="button"
+      id="btnBlue"
+      routerLink="/user/lms-courses"
+      tabindex="1"
+      class="py-2  px-4 btn">
+      View all courses
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #unexpectedError>
+  <div>
+    <h2>Oops! Something went wrong.</h2>
+  </div>
+  <br />
+  <ng-container *ngTemplateOutlet="viewAllCourse"></ng-container>
+</ng-template>

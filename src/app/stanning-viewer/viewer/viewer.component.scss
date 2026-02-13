@@ -1,0 +1,6 @@
+.stainingButtonsContainer:not(:focus),
+.stainingButtonsContainer:focus,
+.openseadragon-container:focus, 
+.openseadragon-container:not(:focus), 
+.openseadragon-container canvas:not(:focus) ,
+.openseadragon-container canvas:focus { outline: none !important; border: none !important;}

@@ -1,0 +1,19 @@
+<div class="agilent-model">
+  <h3 class="header-title"> {{"session.alert.header" | translate}}</h3>
+  <div class="content">
+    <p>{{"session.alert.content.line1" | translate}} <span>
+        <countdown [config]="{leftTime: secondsleft}"></countdown>
+      </span>.</p>
+    <p>{{"session.alert.content.line2" | translate}} </p>
+  </div>
+  <div class="buttons">
+    <button class="confirm" id="logout" (click)="logout()">{{"session.alert.button.logout" | translate}} </button>
+    <button class="confirm" id="keepLogin" (click)="keepLogin()">{{"session.alert.button.stayLogin" |
+      translate}}</button>
+  </div>
+  <div class="footer">
+
+    <p> {{"session.alert.content.line3" | translate}}</p>
+  </div>
+
+</div>
